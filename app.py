@@ -46,5 +46,24 @@ def obter_refeicao(refeicao_id):
     return jsonify({"message": "Refeição não encontrada!"}), 404
 
 
+@app.route('/refeicao/<int:refeicao_id>', methods=['PUT'])
+def editar_refeicao(refeicao_id):
+    """ edita refeicao especifica """
+    refeicao = Refeicao.query.get(refeicao_id)
+    data = request.json
+
+    if refeicao and data.get("nome"):
+        refeicao.nome = data.get("nome")
+        refeicao.descricao = data.get("descricao", refeicao.descricao)
+        refeicao.data_hora = data.get("data_hora", refeicao.data_hora)
+        refeicao.na_dieta = data.get("na_dieta", refeicao.na_dieta)
+
+        db.session.commit()
+
+        return jsonify({"message": "Refeição alterada com sucesso!"})
+
+    return jsonify({"message": "Refeição não encontrada!"}), 404
+
+
 if __name__ == "__main__":
     app.run(debug=True)

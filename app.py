@@ -65,5 +65,19 @@ def editar_refeicao(refeicao_id):
     return jsonify({"message": "Refeição não encontrada!"}), 404
 
 
+@app.route('/refeicao/<int:refeicao_id>', methods=['DELETE'])
+def deletar_refeicao(refeicao_id):
+    """ deleta refeicao especifica """
+    refeicao = Refeicao.query.get(refeicao_id)
+
+    if refeicao:
+        db.session.delete(refeicao)
+        db.session.commit()
+
+        return jsonify({"message": "Refeição deletada com sucesso!"})
+
+    return jsonify({"message": "Refeição não encontrada!"}), 404
+
+
 if __name__ == "__main__":
     app.run(debug=True)

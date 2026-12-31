@@ -11,3 +11,6 @@ wheels/
 
 # Flask related
 instance/
+
+# VS code related
+.vscode/settings.json

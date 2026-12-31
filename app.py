@@ -30,5 +30,21 @@ def criar_refeicao():
     return jsonify({"message": "Entrada inválida!"}), 400
 
 
+@app.route('/refeicao/<int:refeicao_id>', methods=['GET'])
+def obter_refeicao(refeicao_id):
+    """ obtem refeicao especifica """
+    refeicao = Refeicao.query.get(refeicao_id)
+
+    if refeicao:
+        return jsonify({
+            "refeicao": refeicao.nome,
+            "descricao": refeicao.descricao,
+            "data_hora": refeicao.data_hora,
+            "na_dieta": 'sim' if refeicao.na_dieta else 'não'
+        })
+
+    return jsonify({"message": "Refeição não encontrada!"}), 404
+
+
 if __name__ == "__main__":
     app.run(debug=True)

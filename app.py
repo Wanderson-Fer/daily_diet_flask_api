@@ -79,5 +79,21 @@ def deletar_refeicao(refeicao_id):
     return jsonify({"message": "Refeição não encontrada!"}), 404
 
 
+@app.route('/refeicoes', methods=['GET'])
+def visualizar_refeicoes():
+    """ visualizar refeicoes """
+    refeicoes = []
+
+    for refeicao in Refeicao.query.all():
+        refeicoes.append({
+            "refeicao": refeicao.nome,
+            "descricao": refeicao.descricao,
+            "data_hora": refeicao.data_hora,
+            "na_dieta": 'sim' if refeicao.na_dieta else 'não'
+        })
+
+    return jsonify(refeicoes)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
